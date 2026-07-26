@@ -41,6 +41,205 @@
                     <a href="#" class="nav-link">
                         <i class="nav-icon bi bi-pencil-square"></i>
                         <p>
+                            Manage Product
+                            <i class="nav-arrow bi bi-chevron-right"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a href="./forms/elements.html" class="nav-link">
+                                <i class="nav-icon bi bi-circle"></i>
+                                <p>Add Product</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="./forms/layout.html" class="nav-link">
+                                <i class="nav-icon bi bi-circle"></i>
+                                <p>Product List</p>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="nav-icon bi bi-pencil-square"></i>
+                        <p>
+                            Manage Customer
+                            <i class="nav-arrow bi bi-chevron-right"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a href="./forms/elements.html" class="nav-link">
+                                <i class="nav-icon bi bi-circle"></i>
+                                <p>Add Customer</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="./forms/layout.html" class="nav-link">
+                                <i class="nav-icon bi bi-circle"></i>
+                                <p>Customer List</p>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="nav-icon bi bi-pencil-square"></i>
+                        <p>
+                            Manage Employee
+                            <i class="nav-arrow bi bi-chevron-right"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a href="./forms/elements.html" class="nav-link">
+                                <i class="nav-icon bi bi-circle"></i>
+                                <p>Add Employee</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="./forms/layout.html" class="nav-link">
+                                <i class="nav-icon bi bi-circle"></i>
+                                <p>Employee List</p>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="nav-icon bi bi-pencil-square"></i>
+                        <p>
+                            Manage Branch
+                            <i class="nav-arrow bi bi-chevron-right"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a href="./forms/elements.html" class="nav-link">
+                                <i class="nav-icon bi bi-circle"></i>
+                                <p>Add Branch</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="./forms/layout.html" class="nav-link">
+                                <i class="nav-icon bi bi-circle"></i>
+                                <p>Branch List</p>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="nav-icon bi bi-pencil-square"></i>
+                        <p>
+                            Manage Inventory
+                            <i class="nav-arrow bi bi-chevron-right"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a href="./forms/elements.html" class="nav-link">
+                                <i class="nav-icon bi bi-circle"></i>
+                                <p>Add Inventory</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="./forms/layout.html" class="nav-link">
+                                <i class="nav-icon bi bi-circle"></i>
+                                <p>Inventory List</p>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="nav-icon bi bi-pencil-square"></i>
+                        <p>
+                            Manage Sale
+                            <i class="nav-arrow bi bi-chevron-right"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a href="./forms/elements.html" class="nav-link">
+                                <i class="nav-icon bi bi-circle"></i>
+                                <p>Add Sale</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="./forms/layout.html" class="nav-link">
+                                <i class="nav-icon bi bi-circle"></i>
+                                <p>Sale List</p>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="nav-icon bi bi-pencil-square"></i>
+                        <p>
+                            Manage CRM
+                            <i class="nav-arrow bi bi-chevron-right"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a href="./forms/elements.html" class="nav-link">
+                                <i class="nav-icon bi bi-circle"></i>
+                                <p>Add CRM</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="./forms/layout.html" class="nav-link">
+                                <i class="nav-icon bi bi-circle"></i>
+                                <p>CRM List</p>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="nav-icon bi bi-pencil-square"></i>
+                        <p>
+                            Manage Reports
+                            <i class="nav-arrow bi bi-chevron-right"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a href="./forms/elements.html" class="nav-link">
+                                <i class="nav-icon bi bi-circle"></i>
+                                <p>Add Reports</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="./forms/layout.html" class="nav-link">
+                                <i class="nav-icon bi bi-circle"></i>
+                                <p>Reports List</p>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a href="./generate/theme.html" class="nav-link">
+                        <i class="nav-icon bi bi-speedometer"></i>
+                        <p>Settings</p>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="nav-icon bi bi-pencil-square"></i>
+                        <p>
                             Forms
                             <i class="nav-arrow bi bi-chevron-right"></i>
                         </p>

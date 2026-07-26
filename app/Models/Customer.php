@@ -6,10 +6,13 @@ use App\Models\CustomerAssignment;
 use App\Models\CustomerPurchaseHistory;
 use App\Models\Promotion;
 use App\Models\Sale;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Customer extends Model
 {
+
+    use HasFactory;
 
     protected $fillable = [
         'customer_code',

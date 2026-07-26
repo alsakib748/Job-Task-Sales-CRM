@@ -7,10 +7,14 @@ use App\Models\CustomerAssignment;
 use App\Models\KpiLog;
 use App\Models\Sale;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Employee extends Model
 {
+
+    use HasFactory;
+
     protected $fillable = [
         'user_id',
         'branch_id',
