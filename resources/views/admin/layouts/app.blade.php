@@ -147,6 +147,7 @@
     </script>
     <!--end::Color Mode Toggle-->
 
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/tabulator-tables@6.4.0/dist/js/tabulator.min.js"
         crossorigin="anonymous"></script>
     <script>
@@ -529,6 +530,9 @@
         sparkline3.render();
     </script>
     <!--end::Script-->
+
+    @stack('scripts')
+
 </body>
 <!--end::Body-->
 

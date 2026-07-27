@@ -2,63 +2,68 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\Customer\StoreCustomerRequest;
+use App\Http\Requests\Customer\UpdateCustomerRequest;
+use App\Services\CustomerService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
 class CustomerController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    public function __construct(protected CustomerService $customerService)
+    {
+    }
+
     public function index()
     {
-        //
+        $customers = $this->customerService->getAll();
+        return view('admin.customer.index', compact('customers'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+
+    public function show(int $id)
+    {
+        $customer = $this->customerService->findById($id);
+        return view('admin.customer.show', compact('customer'));
+    }
+
+
     public function create()
     {
-        //
+        return view('admin.customer.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+
+    public function store(StoreCustomerRequest $request): RedirectResponse
     {
-        //
+        $this->customerService->create($request->validated());
+
+        return redirect()->route('customer.index')
+            ->with('success', 'Customer created successfully.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+
+    public function edit(int $id)
     {
-        //
+        $customer = $this->customerService->findById($id);
+        return view('admin.customer.edit', compact('customer'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+
+    public function update(UpdateCustomerRequest $request, int $id): RedirectResponse
     {
-        //
+        $this->customerService->update($id, $request->validated());
+
+        return redirect()->route('customer.index')
+            ->with('success', 'Customer updated successfully.');
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    public function destroy(int $id): RedirectResponse
     {
-        //
+        $this->customerService->delete($id);
+
+        return redirect()->route('customer.index')
+            ->with('success', 'Customer deleted successfully.');
     }
 }

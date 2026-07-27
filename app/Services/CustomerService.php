@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Customer;
 use App\Models\CustomerAssignment;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Collection;
 
 class CustomerService
 {
@@ -12,6 +13,16 @@ class CustomerService
         protected Customer $customer,
         protected CustomerAssignment $assignment
     ) {
+    }
+
+    public function getAll(): Collection
+    {
+        return $this->customer->orderBy('name')->get();
+    }
+
+    public function findById(int $id): Customer
+    {
+        return $this->customer->findOrFail($id);
     }
 
     public function create(array $data): Customer
@@ -31,21 +42,6 @@ class CustomerService
         return $this->customer->findOrFail($id)->delete();
     }
 
-    public function getAll(array $filters = []): LengthAwarePaginator
-    {
-        return $this->customer
-            ->when(!empty($filters['status']), fn($q) => $q->where('status', $filters['status']))
-            ->when(!empty($filters['search']), function ($q) use ($filters) {
-                $q->where('name', 'like', "%{$filters['search']}%")
-                    ->orWhere('phone', 'like', "%{$filters['search']}%");
-            })
-            ->latest()
-            ->paginate($filters['per_page'] ?? 15);
-    }
-
-    /**
-     * Assign an employee to a customer.
-     */
     public function assignEmployee(int $customerId, int $employeeId, int $assignedBy): CustomerAssignment
     {
         // Deactivate previous assignments
@@ -59,4 +55,5 @@ class CustomerService
             'status' => 'active',
         ]);
     }
+
 }

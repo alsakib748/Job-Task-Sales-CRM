@@ -3,6 +3,7 @@
 use App\Http\Controllers\BranchController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SaleController;
@@ -26,13 +27,21 @@ Route::middleware('auth')->group(function () {
     // Inventory, Sales and CRM Module
     Route::resource('product', ProductController::class)->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
 
-    Route::resource('customer', CustomerController::class);
+    Route::resource('branch', BranchController::class);
 
     Route::resource('employee', EmployeeController::class);
 
-    Route::resource('branch', BranchController::class);
+    Route::resource('customer', CustomerController::class);
+
+    Route::resource('inventory', InventoryController::class);
 
     Route::resource('sale', SaleController::class);
+    Route::get('/check-stock', [SaleController::class, 'checkStock'])->name('check.stock');
+
+    // Debug route
+    Route::post('/test-sale', function () {
+        return response()->json(['success' => true, 'message' => 'Test route works']);
+    })->name('test.sale');
 
 });
 

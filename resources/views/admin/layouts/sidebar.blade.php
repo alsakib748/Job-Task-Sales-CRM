@@ -4,7 +4,8 @@
         <!--begin::Brand Link-->
         <a href="./index.html" class="brand-link">
             <!--begin::Brand Image-->
-            <img src="./assets/img/AdminLTELogo.png" alt="AdminLTE Logo" class="brand-image opacity-75 shadow" />
+            {{-- <img src="./assets/img/AdminLTELogo.png" alt="AdminLTE Logo" class="brand-image opacity-75 shadow" />
+            --}}
             <!--end::Brand Image-->
             <!--begin::Brand Text-->
             <span class="brand-text fw-light">Sales CRM</span>
@@ -145,13 +146,13 @@
                     </a>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
-                            <a href="./forms/elements.html" class="nav-link">
+                            <a href="{{ route('inventory.create') }}" class="nav-link">
                                 <i class="nav-icon bi bi-circle"></i>
                                 <p>Add Inventory</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="./forms/layout.html" class="nav-link">
+                            <a href="{{ route('inventory.index') }}" class="nav-link">
                                 <i class="nav-icon bi bi-circle"></i>
                                 <p>Inventory List</p>
                             </a>
@@ -169,13 +170,13 @@
                     </a>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
-                            <a href="./forms/elements.html" class="nav-link">
+                            <a href="{{ route('sale.create') }}" class="nav-link">
                                 <i class="nav-icon bi bi-circle"></i>
                                 <p>Add Sale</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="./forms/layout.html" class="nav-link">
+                            <a href="{{ route('sale.index') }}" class="nav-link">
                                 <i class="nav-icon bi bi-circle"></i>
                                 <p>Sale List</p>
                             </a>

@@ -31,26 +31,25 @@ class StoreSaleRequest extends FormRequest
             'discount' => ['nullable', 'numeric', 'min:0'],
             'tax' => ['nullable', 'numeric', 'min:0'],
             'grand_total' => ['required', 'numeric', 'min:0'],
-            'payment_status' => ['required', 'in:pending,paid,partial,refunded'],
-            'payment_method' => ['nullable', 'in:cash,card,online,bkash,nagad,rocket'],
+            'payment_status' => ['required', 'in:pending,paid,partial'],
+            'payment_method' => ['nullable', 'in:cash,card,bkash,nagad,rocket'],
             'sale_date' => ['required', 'date'],
-
-            // Sale Items array
-            'items' => ['required', 'array', 'min:1'],
-            'items.*.product_id' => ['required', 'exists:products,id'],
-            'items.*.quantity' => ['required', 'integer', 'min:1'],
-            'items.*.unit_price' => ['required', 'numeric', 'min:0'],
-            'items.*.discount' => ['nullable', 'numeric', 'min:0'],
-            'items.*.total' => ['required', 'numeric', 'min:0'],
+            'items' => ['required'],
+            'items.*' => ['nullable'],
         ];
     }
 
-    public function messages(): array
+    /**
+     * Prepare the data for validation.
+     */
+    protected function prepareForValidation(): void
     {
-        return [
-            'items.required' => 'At least one sale item is required.',
-            'items.*.exists' => 'The selected product does not exist.',
-        ];
+        if ($this->has('items') && is_string($this->items)) {
+            $decoded = json_decode($this->items, true);
+            if (is_array($decoded)) {
+                $this->merge(['items' => $decoded]);
+            }
+        }
     }
 
 }

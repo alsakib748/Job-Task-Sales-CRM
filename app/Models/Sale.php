@@ -24,6 +24,7 @@ class Sale extends Model
         'payment_status',
         'payment_method',
         'sale_date',
+        'notes',
     ];
 
     protected $casts = [

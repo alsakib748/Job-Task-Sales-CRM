@@ -13,9 +13,41 @@ class InventoryService
     {
     }
 
-    /**
-     * Get current stock for a specific branch and product.
-     */
+    public function getAll(): Collection
+    {
+        return $this->inventory->with(['branch', 'product'])->get();
+    }
+
+    public function findById(int $id): BranchInventory
+    {
+        return $this->inventory->with(['branch', 'product'])->findOrFail($id);
+    }
+
+    public function create(array $data): BranchInventory
+    {
+        return $this->inventory->create([
+            'branch_id' => $data['branch_id'],
+            'product_id' => $data['product_id'],
+            'quantity' => $data['quantity'],
+            'minimum_stock' => $data['minimum_stock'] ?? 10,
+        ]);
+    }
+
+    public function update(int $id, array $data): BranchInventory
+    {
+        $inventory = $this->findById($id);
+        $inventory->update([
+            'quantity' => $data['quantity'],
+            'minimum_stock' => $data['minimum_stock'] ?? $inventory->minimum_stock,
+        ]);
+        return $inventory->fresh(['branch', 'product']);
+    }
+
+    public function delete(int $id): bool
+    {
+        return $this->findById($id)->delete();
+    }
+
     public function getStock(int $branchId, int $productId): ?BranchInventory
     {
         return $this->inventory
@@ -24,9 +56,6 @@ class InventoryService
             ->first();
     }
 
-    /**
-     * Increase or decrease stock.
-     */
     public function adjustStock(int $branchId, int $productId, int $quantityChange, int $minimumStock = 10): BranchInventory
     {
         $inventory = $this->inventory->firstOrNew([
@@ -41,9 +70,6 @@ class InventoryService
         return $inventory;
     }
 
-    /**
-     * List low stock items across all branches (optional: filter by branch).
-     */
     public function lowStockAlerts(?int $branchId = null): Collection
     {
         return $this->inventory
@@ -53,5 +79,4 @@ class InventoryService
             ->get();
     }
 
-    // Additional methods: transferStock, getBranchInventoryList, etc.
 }

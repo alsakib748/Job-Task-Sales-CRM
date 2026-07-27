@@ -2,9 +2,12 @@
 
 namespace App\Services;
 
+use App\Models\BranchInventory;
+use App\Models\Customer;
+use App\Models\Invoice;
 use App\Models\Sale;
 use App\Models\SaleItem;
-use App\Models\BranchInventory;
+use App\Models\Transaction;
 use Illuminate\Support\Facades\DB;
 
 class SaleService
@@ -12,21 +15,44 @@ class SaleService
     public function __construct(
         protected Sale $sale,
         protected SaleItem $saleItem,
+        protected Transaction $transaction,
+        protected Invoice $invoice,
         protected InventoryService $inventoryService
     ) {
     }
 
-    /**
-     * Create a new sale with its items.
-     */
     public function createSale(array $data): Sale
     {
         return DB::transaction(function () use ($data) {
-            // Create the sale header
-            $sale = $this->sale->create($data);
+            // 1. Create Sale Header
+            $sale = $this->sale->create([
+                'invoice_no' => $data['invoice_no'],
+                'customer_id' => $data['customer_id'],
+                'employee_id' => $data['employee_id'],
+                'branch_id' => $data['branch_id'],
+                'subtotal' => $data['subtotal'],
+                'discount' => $data['discount'] ?? 0,
+                'tax' => $data['tax'] ?? 0,
+                'grand_total' => $data['grand_total'],
+                'payment_status' => $data['payment_status'],
+                'payment_method' => $data['payment_method'],
+                'sale_date' => $data['sale_date'] ?? now()->toDateString(),
+            ]);
 
-            // Insert sale items and update inventory
+            $totalQuantity = 0;
+
+            // 2. Insert Sale Items & Reduce Inventory
             foreach ($data['items'] as $item) {
+                // Validate stock (extra safety)
+                $inventory = BranchInventory::where('branch_id', $data['branch_id'])
+                    ->where('product_id', $item['product_id'])
+                    ->first();
+
+                if (!$inventory || $inventory->quantity < $item['quantity']) {
+                    throw new \Exception("Insufficient stock for product ID {$item['product_id']}");
+                }
+
+                // Create Sale Item
                 $saleItem = $sale->saleItems()->create([
                     'product_id' => $item['product_id'],
                     'quantity' => $item['quantity'],
@@ -35,31 +61,114 @@ class SaleService
                     'total' => $item['total'],
                 ]);
 
-                // Decrease stock
+                // Reduce inventory
                 $this->inventoryService->adjustStock(
                     $data['branch_id'],
                     $item['product_id'],
                     -$item['quantity']
                 );
+
+                $totalQuantity += $item['quantity'];
             }
 
-            return $sale->load('saleItems.product');
+            // 3. Create Transaction
+            if ($data['payment_status'] === 'paid' || $data['payment_status'] === 'partial') {
+                $this->transaction->create([
+                    'sale_id' => $sale->id,
+                    'transaction_no' => $data['transaction_no'] ?? 'TXN-' . strtoupper(uniqid()),
+                    'payment_method' => $data['payment_method'],
+                    'amount' => $data['grand_total'], // or partial amount
+                    'status' => $data['payment_status'] === 'paid' ? 'completed' : 'pending',
+                    'paid_at' => $data['payment_status'] === 'paid' ? now() : null,
+                ]);
+            }
+
+            // 4. Generate Invoice
+            $this->invoice->create([
+                'sale_id' => $sale->id,
+                'invoice_no' => $sale->invoice_no,
+                'file_path' => null, // PDF generation can be added later
+            ]);
+
+            // 5. Update Customer purchase stats
+            $customer = Customer::find($data['customer_id']);
+            $customer->increment('purchase_count');
+            $customer->update(['last_purchase_at' => now()]);
+
+            // 6. Log KPI (optional – can be fired as event)
+            // ...
+
+            return $sale->load('saleItems.product', 'customer', 'employee', 'branch', 'transaction', 'invoice');
         });
     }
 
-    public function getSaleWithDetails(int $id): Sale
+
+    public function getAll()
     {
-        return $this->sale->with(['customer', 'employee', 'branch', 'saleItems.product', 'transaction', 'invoice'])->findOrFail($id);
+        return $this->sale->with(['customer', 'employee', 'branch'])->latest()->get();
     }
 
-    public function listSales(array $filters = [])
+
+    public function findById(int $id): Sale
     {
-        return $this->sale
-            ->with('customer', 'employee')
-            ->when(!empty($filters['branch_id']), fn($q) => $q->where('branch_id', $filters['branch_id']))
-            ->when(!empty($filters['date_from']), fn($q) => $q->whereDate('sale_date', '>=', $filters['date_from']))
-            ->when(!empty($filters['date_to']), fn($q) => $q->whereDate('sale_date', '<=', $filters['date_to']))
-            ->latest()
-            ->paginate($filters['per_page'] ?? 15);
+        return $this->sale->with([
+            'customer',
+            'employee',
+            'branch',
+            'saleItems.product',
+            'transaction',
+            'invoice'
+        ])->findOrFail($id);
+    }
+
+    public function updateSale(int $id, array $data): Sale
+    {
+        $sale = $this->findById($id);
+
+        $sale->update([
+            'payment_status' => $data['payment_status'],
+            'payment_method' => $data['payment_method'] ?? null,
+            'notes' => $data['notes'] ?? null,
+        ]);
+
+        // Update transaction if exists
+        if ($sale->transaction) {
+            $sale->transaction->update([
+                'status' => $data['payment_status'] === 'paid' ? 'completed' : ($data['payment_status'] === 'partial' ? 'pending' : 'pending'),
+                'payment_method' => $data['payment_method'] ?? $sale->transaction->payment_method,
+                'paid_at' => $data['payment_status'] === 'paid' ? now() : null,
+            ]);
+        }
+
+        return $sale->fresh();
+    }
+
+    public function deleteSale(int $id): void
+    {
+        $sale = $this->findById($id);
+
+        DB::transaction(function () use ($sale) {
+            // Restore inventory for each sale item
+            foreach ($sale->saleItems as $item) {
+                $this->inventoryService->adjustStock(
+                    $sale->branch_id,
+                    $item->product_id,
+                    $item->quantity // Add back the quantity
+                );
+            }
+
+            // Delete related records
+            $sale->transaction?->delete();
+            $sale->invoice?->delete();
+            $sale->saleItems()->delete();
+
+            // Update customer purchase stats
+            if ($sale->customer) {
+                $sale->customer->decrement('purchase_count');
+            }
+
+            // Delete the sale
+            $sale->delete();
+        });
     }
 }

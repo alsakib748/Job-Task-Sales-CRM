@@ -2,7 +2,7 @@
 
 namespace App\Http\Requests\Customer;
 
-use Illuminate\Contracts\Validation\ValidationRule;
+use App\Models\Customer;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -23,11 +23,16 @@ class UpdateCustomerRequest extends FormRequest
      */
     public function rules(): array
     {
-        $customerId = $this->route('customer');
+        $customer = $this->route('customer');
+
+        if (!$customer instanceof Customer) {
+            $customer = Customer::findOrFail($customer);
+        }
+
         return [
-            'customer_code' => ['required', 'string', 'max:50', Rule::unique('customers')->ignore($customerId)],
+            'customer_code' => ['required', 'string', 'max:50', Rule::unique('customers')->ignore($customer->id)],
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['nullable', 'email', 'max:255', Rule::unique('customers')->ignore($customerId)],
+            'email' => ['nullable', 'email', 'max:255', Rule::unique('customers')->ignore($customer->id)],
             'phone' => ['nullable', 'string', 'max:20'],
             'address' => ['nullable', 'string'],
             'birth_date' => ['nullable', 'date', 'before:today'],
