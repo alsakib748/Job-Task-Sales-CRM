@@ -2,7 +2,7 @@
 
 namespace App\Http\Requests\Employee;
 
-use Illuminate\Contracts\Validation\ValidationRule;
+use App\Models\Employee;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -19,11 +19,16 @@ class UpdateEmployeeRequest extends FormRequest
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, ValidationRule|array<mixed>|string>
+     * @return array<string, array<mixed>|string>
      */
     public function rules(): array
     {
         $employee = $this->route('employee');
+
+        if (!$employee instanceof Employee) {
+            $employee = Employee::with('user')->findOrFail($employee);
+        }
+
         $userId = $employee->user_id;
 
         return [

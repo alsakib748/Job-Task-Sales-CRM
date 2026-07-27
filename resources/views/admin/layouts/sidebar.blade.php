@@ -89,21 +89,21 @@
                     <a href="#" class="nav-link">
                         <i class="nav-icon bi bi-pencil-square"></i>
                         <p>
-                            Manage Customer
+                            Manage Employee
                             <i class="nav-arrow bi bi-chevron-right"></i>
                         </p>
                     </a>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
-                            <a href="./forms/elements.html" class="nav-link">
+                            <a href="{{ route('employee.create') }}" class="nav-link">
                                 <i class="nav-icon bi bi-circle"></i>
-                                <p>Add Customer</p>
+                                <p>Add Employee</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="./forms/layout.html" class="nav-link">
+                            <a href="{{ route('employee.index') }}" class="nav-link">
                                 <i class="nav-icon bi bi-circle"></i>
-                                <p>Customer List</p>
+                                <p>Employee List</p>
                             </a>
                         </li>
                     </ul>
@@ -113,25 +113,27 @@
                     <a href="#" class="nav-link">
                         <i class="nav-icon bi bi-pencil-square"></i>
                         <p>
-                            Manage Employee
+                            Manage Customer
                             <i class="nav-arrow bi bi-chevron-right"></i>
                         </p>
                     </a>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
-                            <a href="./forms/elements.html" class="nav-link">
+                            <a href="{{ route('customer.create') }}" class="nav-link">
                                 <i class="nav-icon bi bi-circle"></i>
-                                <p>Add Employee</p>
+                                <p>Add Customer</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="./forms/layout.html" class="nav-link">
+                            <a href="{{ route('customer.index') }}" class="nav-link">
                                 <i class="nav-icon bi bi-circle"></i>
-                                <p>Employee List</p>
+                                <p>Customer List</p>
                             </a>
                         </li>
                     </ul>
                 </li>
+
+
 
                 <li class="nav-item">
                     <a href="#" class="nav-link">

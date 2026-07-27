@@ -14,9 +14,11 @@ class EmployeeService
     ) {
     }
 
-    /**
-     * Create employee and linked user.
-     */
+    public function getAll(array $filters = [])
+    {
+        return $this->employee->with('user', 'branch')->get();
+    }
+
     public function create(array $data): Employee
     {
         $user = $this->user->create([
@@ -37,11 +39,15 @@ class EmployeeService
         ]);
     }
 
+    public function findById(int $id): Employee
+    {
+        return $this->employee->findOrFail($id);
+    }
+
     public function update(int $employeeId, array $data): Employee
     {
         $employee = $this->employee->findOrFail($employeeId);
 
-        // Update user info
         $employee->user->update([
             'name' => $data['name'],
             'email' => $data['email'],
@@ -58,14 +64,8 @@ class EmployeeService
     public function delete(int $id): bool
     {
         $employee = $this->employee->findOrFail($id);
-        $employee->user->delete(); // cascade delete if set, else delete user explicitly
+        $employee->user->delete();
         return $employee->delete();
     }
 
-    public function getAll(array $filters = [])
-    {
-        return $this->employee->with('user', 'branch')
-            ->when(!empty($filters['branch_id']), fn($q) => $q->where('branch_id', $filters['branch_id']))
-            ->paginate($filters['per_page'] ?? 15);
-    }
 }

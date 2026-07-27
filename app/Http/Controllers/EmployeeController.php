@@ -2,63 +2,66 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\Employee\StoreEmployeeRequest;
+use App\Http\Requests\Employee\UpdateEmployeeRequest;
+use App\Models\Branch;
+use App\Services\EmployeeService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
 class EmployeeController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    public function __construct(protected EmployeeService $employeeService)
+    {
+    }
+
+
     public function index()
     {
-        //
+        $employees = $this->employeeService->getAll();
+        return view('admin.employee.index', compact('employees'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+
     public function create()
     {
-        //
+        $branches = Branch::where('status', 'active')->pluck('name', 'id');
+        return view('admin.employee.create', compact('branches'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+
+    public function store(StoreEmployeeRequest $request): RedirectResponse
     {
-        //
+        $this->employeeService->create($request->validated());
+
+        return redirect()->route('employee.index')
+            ->with('success', 'Employee created successfully.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+
+    public function edit(int $id)
     {
-        //
+        $employee = $this->employeeService->findById($id);
+        $branches = Branch::where('status', 'active')->pluck('name', 'id');
+
+        return view('admin.employee.edit', compact('employee', 'branches'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+
+    public function update(UpdateEmployeeRequest $request, int $id): RedirectResponse
     {
-        //
+        $this->employeeService->update($id, $request->validated());
+
+        return redirect()->route('employee.index')
+            ->with('success', 'Employee updated successfully.');
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    public function destroy(int $id): RedirectResponse
     {
-        //
+        $this->employeeService->delete($id);
+
+        return redirect()->route('employee.index')
+            ->with('success', 'Employee deleted successfully.');
     }
 }
