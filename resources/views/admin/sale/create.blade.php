@@ -167,32 +167,32 @@
             function addRow() {
                 rowIndex++;
                 let html = `
-                                                                            <tr id="row-${rowIndex}">
-                                                                                <td>
-                                                                                    <select class="form-select product-select" data-row="${rowIndex}" required>
-                                                                                        ${buildProductOptions()}
-                                                                                    </select>
-                                                                                </td>
-                                                                                <td>
-                                                                                    <span class="badge bg-secondary stock-badge">-</span>
-                                                                                    <input type="hidden" class="stock-input" value="0">
-                                                                                </td>
-                                                                                <td>
-                                                                                    <input type="number" class="form-control quantity" data-row="${rowIndex}" value="1" min="1" required>
-                                                                                </td>
-                                                                                <td>
-                                                                                    <input type="number" class="form-control unit-price" data-row="${rowIndex}" step="0.01" readonly>
-                                                                                </td>
-                                                                                <td>
-                                                                                    <input type="number" class="form-control discount" data-row="${rowIndex}" value="0" step="0.01">
-                                                                                </td>
-                                                                                <td>
-                                                                                    <input type="number" class="form-control total" data-row="${rowIndex}" readonly>
-                                                                                </td>
-                                                                                <td>
-                                                                                    <button type="button" class="btn btn-sm btn-danger remove-row"><i class="bi bi-x-lg"></i></button>
-                                                                                </td>
-                                                                            </tr>`;
+                                                                                    <tr id="row-${rowIndex}">
+                                                                                        <td>
+                                                                                            <select class="form-select product-select" data-row="${rowIndex}" required>
+                                                                                                ${buildProductOptions()}
+                                                                                            </select>
+                                                                                        </td>
+                                                                                        <td>
+                                                                                            <span class="badge bg-secondary stock-badge">-</span>
+                                                                                            <input type="hidden" class="stock-input" value="0">
+                                                                                        </td>
+                                                                                        <td>
+                                                                                            <input type="number" class="form-control quantity" data-row="${rowIndex}" value="1" min="1" required>
+                                                                                        </td>
+                                                                                        <td>
+                                                                                            <input type="number" class="form-control unit-price" data-row="${rowIndex}" step="0.01" readonly>
+                                                                                        </td>
+                                                                                        <td>
+                                                                                            <input type="number" class="form-control discount" data-row="${rowIndex}" value="0" step="0.01">
+                                                                                        </td>
+                                                                                        <td>
+                                                                                            <input type="number" class="form-control total" data-row="${rowIndex}" readonly>
+                                                                                        </td>
+                                                                                        <td>
+                                                                                            <button type="button" class="btn btn-sm btn-danger remove-row"><i class="bi bi-x-lg"></i></button>
+                                                                                        </td>
+                                                                                    </tr>`;
                 $('#items-table tbody').append(html);
             }
 

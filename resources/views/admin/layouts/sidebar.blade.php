@@ -186,7 +186,7 @@
 
                 <li class="nav-item">
                     <a href="#" class="nav-link">
-                        <i class="nav-icon bi bi-pencil-square"></i>
+                        <i class="nav-icon bi bi-people"></i>
                         <p>
                             Manage CRM
                             <i class="nav-arrow bi bi-chevron-right"></i>
@@ -194,15 +194,21 @@
                     </a>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
-                            <a href="./forms/elements.html" class="nav-link">
+                            <a href="{{ route('crm.assignments') }}" class="nav-link">
                                 <i class="nav-icon bi bi-circle"></i>
-                                <p>Add CRM</p>
+                                <p>Assignments</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="./forms/layout.html" class="nav-link">
+                            <a href="{{ route('crm.assignments.create') }}" class="nav-link">
                                 <i class="nav-icon bi bi-circle"></i>
-                                <p>CRM List</p>
+                                <p>New Assignment</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('crm.lost.customers') }}" class="nav-link">
+                                <i class="nav-icon bi bi-circle"></i>
+                                <p>Lost Customers</p>
                             </a>
                         </li>
                     </ul>

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\BranchController;
+use App\Http\Controllers\CRMController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\InventoryController;
@@ -38,10 +39,16 @@ Route::middleware('auth')->group(function () {
     Route::resource('sale', SaleController::class);
     Route::get('/check-stock', [SaleController::class, 'checkStock'])->name('check.stock');
 
-    // Debug route
-    Route::post('/test-sale', function () {
-        return response()->json(['success' => true, 'message' => 'Test route works']);
-    })->name('test.sale');
+    Route::prefix('crm')->name('crm.')->group(function () {
+        // Lost Customers
+        Route::get('/lost-customers', [CRMController::class, 'lostCustomers'])->name('lost.customers');
+        Route::post('/lost-customers/mark-lost', [CRMController::class, 'markLost'])->name('lost.mark');
+
+        // Assignments
+        Route::get('/assignments', [CRMController::class, 'assignments'])->name('assignments');
+        Route::get('/assignments/create', [CRMController::class, 'createAssignment'])->name('assignments.create');
+        Route::post('/assignments', [CRMController::class, 'storeAssignment'])->name('assignments.store');
+    });
 
 });
 

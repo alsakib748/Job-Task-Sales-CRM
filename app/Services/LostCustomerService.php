@@ -12,15 +12,11 @@ class LostCustomerService
     {
     }
 
-    /**
-     * Get customers who haven't purchased in a given number of days.
-     */
-    public function getInactiveForDays(int $days = 90): Collection
+    public function getLostCustomers(): Collection
     {
-        $cutoff = Carbon::now()->subDays($days);
-
+        $cutoff = Carbon::now()->subDays(90);
         return $this->customer
-            ->where('status', '!=', 'lost') // can include 'active' & 'inactive'
+            ->where('status', '!=', 'lost')
             ->where(function ($query) use ($cutoff) {
                 $query->whereNull('last_purchase_at')
                     ->orWhere('last_purchase_at', '<', $cutoff);
@@ -28,28 +24,9 @@ class LostCustomerService
             ->get();
     }
 
-    /**
-     * Mark customers as lost if they haven't purchased for over a year.
-     */
-    public function markAsLost(): int
-    {
-        $cutoff = Carbon::now()->subYear();
 
-        return $this->customer
-            ->where('status', '!=', 'lost')
-            ->where(function ($query) use ($cutoff) {
-                $query->whereNull('last_purchase_at')
-                    ->orWhere('last_purchase_at', '<', $cutoff);
-            })
-            ->update(['status' => 'lost']);
-    }
-
-    /**
-     * Attempt to re-engage lost customers (e.g., send promotion).
-     */
-    public function reEngage(Collection $customers): void
+    public function markAsLost(array $ids): int
     {
-        // Example: Assign to a specific employee or send campaign
-        // Integrate with PromotionService later
+        return $this->customer->whereIn('id', $ids)->update(['status' => 'lost']);
     }
 }

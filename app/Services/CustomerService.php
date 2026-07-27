@@ -56,4 +56,9 @@ class CustomerService
         ]);
     }
 
+    public function getAssignments(): Collection
+    {
+        return $this->assignment->with(['customer', 'employee.user'])->where('status', 'active')->get();
+    }
+
 }
