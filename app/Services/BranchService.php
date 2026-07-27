@@ -3,7 +3,6 @@
 namespace App\Services;
 
 use App\Models\Branch;
-use Illuminate\Pagination\LengthAwarePaginator;
 
 class BranchService
 {
@@ -14,16 +13,19 @@ class BranchService
     /**
      * Get all branches with optional filters.
      */
-    public function getAll(array $filters = []): LengthAwarePaginator
+    public function getAll(array $filters = [])
     {
+        // return $this->branch
+        //     ->when(!empty($filters['status']), fn($q) => $q->where('status', $filters['status']))
+        //     ->when(!empty($filters['search']), function ($q) use ($filters) {
+        //         $q->where('name', 'like', "%{$filters['search']}%")
+        //             ->orWhere('code', 'like', "%{$filters['search']}%");
+        //     })
+        //     ->latest()
+        //     ->paginate($filters['per_page'] ?? 15);
+
         return $this->branch
-            ->when(!empty($filters['status']), fn($q) => $q->where('status', $filters['status']))
-            ->when(!empty($filters['search']), function ($q) use ($filters) {
-                $q->where('name', 'like', "%{$filters['search']}%")
-                    ->orWhere('code', 'like', "%{$filters['search']}%");
-            })
-            ->latest()
-            ->paginate($filters['per_page'] ?? 15);
+            ->get();
     }
 
     /**

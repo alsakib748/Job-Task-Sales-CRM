@@ -126,20 +126,20 @@
                 const product = cell.getRow().getData();
 
                 return `
-                                                                            <div class="d-flex justify-content-center gap-2 flex-wrap">
-                                                                                <a href="${product.edit_url}" class="btn btn-sm btn-warning text-dark">
-                                                                                    <i class="fas fa-edit" aria-hidden="true"></i> Edit
-                                                                                </a>
-                                                                                <form action="${product.delete_url}" method="POST" class="d-inline"
-                                                                                    onsubmit="return confirm('Are you sure you want to delete this product?')">
-                                                                                    <input type="hidden" name="_token" value="{{ csrf_token() }}">
-                                                                                    <input type="hidden" name="_method" value="DELETE">
-                                                                                    <button type="submit" class="btn btn-sm btn-danger">
-                                                                                        <i class="fas fa-trash" aria-hidden="true"></i> Delete
-                                                                                    </button>
-                                                                                </form>
-                                                                            </div>
-                                                                        `;
+                                                                                <div class="d-flex justify-content-center gap-2 flex-wrap">
+                                                                                    <a href="${product.edit_url}" class="btn btn-sm btn-warning text-dark">
+                                                                                        <i class="fas fa-edit" aria-hidden="true"></i> Edit
+                                                                                    </a>
+                                                                                    <form action="${product.delete_url}" method="POST" class="d-inline"
+                                                                                        onsubmit="return confirm('Are you sure you want to delete this product?')">
+                                                                                        <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                                                                                        <input type="hidden" name="_method" value="DELETE">
+                                                                                        <button type="submit" class="btn btn-sm btn-danger">
+                                                                                            <i class="fas fa-trash" aria-hidden="true"></i> Delete
+                                                                                        </button>
+                                                                                    </form>
+                                                                                </div>
+                                                                            `;
             };
 
             const table = new Tabulator('#products-table', {

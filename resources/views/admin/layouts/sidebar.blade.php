@@ -65,6 +65,30 @@
                     <a href="#" class="nav-link">
                         <i class="nav-icon bi bi-pencil-square"></i>
                         <p>
+                            Manage Branch
+                            <i class="nav-arrow bi bi-chevron-right"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a href="{{ route('branch.create') }}" class="nav-link">
+                                <i class="nav-icon bi bi-circle"></i>
+                                <p>Add Branch</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('branch.index') }}" class="nav-link">
+                                <i class="nav-icon bi bi-circle"></i>
+                                <p>Branch List</p>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="nav-icon bi bi-pencil-square"></i>
+                        <p>
                             Manage Customer
                             <i class="nav-arrow bi bi-chevron-right"></i>
                         </p>
@@ -104,30 +128,6 @@
                             <a href="./forms/layout.html" class="nav-link">
                                 <i class="nav-icon bi bi-circle"></i>
                                 <p>Employee List</p>
-                            </a>
-                        </li>
-                    </ul>
-                </li>
-
-                <li class="nav-item">
-                    <a href="#" class="nav-link">
-                        <i class="nav-icon bi bi-pencil-square"></i>
-                        <p>
-                            Manage Branch
-                            <i class="nav-arrow bi bi-chevron-right"></i>
-                        </p>
-                    </a>
-                    <ul class="nav nav-treeview">
-                        <li class="nav-item">
-                            <a href="./forms/elements.html" class="nav-link">
-                                <i class="nav-icon bi bi-circle"></i>
-                                <p>Add Branch</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="./forms/layout.html" class="nav-link">
-                                <i class="nav-icon bi bi-circle"></i>
-                                <p>Branch List</p>
                             </a>
                         </li>
                     </ul>
