@@ -15,15 +15,40 @@
         @include('admin.layouts.sidebar')
         <!--end::Sidebar-->
         <!--begin::App Main-->
-        <main class="app-main">
-            @yield('content')
-        </main>
+        @yield('content')
         <!--end::App Main-->
         <!--begin::Footer-->
         @include('admin.layouts.footer')
         <!--end::Footer-->
     </div>
     <!--end::App Wrapper-->
+
+    @php
+        $toastMessages = collect([
+            ['type' => 'success', 'title' => 'Success', 'message' => session('success')],
+            ['type' => 'danger', 'title' => 'Error', 'message' => session('error')],
+            ['type' => 'warning', 'title' => 'Warning', 'message' => session('warning')],
+            ['type' => 'info', 'title' => 'Info', 'message' => session('info')],
+        ])->filter(fn($toast) => filled($toast['message']))->values();
+    @endphp
+
+    @if ($toastMessages->isNotEmpty())
+        <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1080;">
+            @foreach ($toastMessages as $toast)
+                <div class="toast align-items-center text-bg-{{ $toast['type'] }} border-0 mb-2" role="status"
+                    aria-live="polite" aria-atomic="true" data-bs-delay="3500">
+                    <div class="d-flex">
+                        <div class="toast-body">
+                            <strong class="me-2">{{ $toast['title'] }}</strong>
+                            {{ $toast['message'] }}
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+                            aria-label="Close"></button>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    @endif
 
     <!-- Footer Links -->
     @include('admin.layouts.footer_links')
@@ -121,6 +146,206 @@
         })();
     </script>
     <!--end::Color Mode Toggle-->
+
+    <script src="https://cdn.jsdelivr.net/npm/tabulator-tables@6.4.0/dist/js/tabulator.min.js"
+        crossorigin="anonymous"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.toast').forEach((toastEl) => {
+                const toast = bootstrap.Toast.getOrCreateInstance(toastEl);
+                toast.show();
+            });
+        });
+    </script>
+    {{--
+    <script>
+        const statusBadge = (cell) => {
+            const value = cell.getValue();
+            const map = { Active: 'success', Invited: 'info', Suspended: 'secondary' };
+            const color = map[value] || 'secondary';
+            return `<span class="badge text-bg-${color}">${value}</span>`;
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const data = [
+                {
+                    id: 1,
+                    name: 'Olivia Bennett',
+                    email: 'olivia@example.com',
+                    role: 'Admin',
+                    status: 'Active',
+                    joined: '2024-03-12',
+                },
+                {
+                    id: 2,
+                    name: 'Liam Carter',
+                    email: 'liam@example.com',
+                    role: 'Editor',
+                    status: 'Active',
+                    joined: '2024-04-08',
+                },
+                {
+                    id: 3,
+                    name: 'Emma Dawson',
+                    email: 'emma@example.com',
+                    role: 'Viewer',
+                    status: 'Invited',
+                    joined: '2024-06-21',
+                },
+                {
+                    id: 4,
+                    name: 'Noah Evans',
+                    email: 'noah@example.com',
+                    role: 'Editor',
+                    status: 'Suspended',
+                    joined: '2024-07-15',
+                },
+                {
+                    id: 5,
+                    name: 'Ava Foster',
+                    email: 'ava@example.com',
+                    role: 'Admin',
+                    status: 'Active',
+                    joined: '2024-08-30',
+                },
+                {
+                    id: 6,
+                    name: 'Ethan Grant',
+                    email: 'ethan@example.com',
+                    role: 'Viewer',
+                    status: 'Active',
+                    joined: '2024-09-14',
+                },
+                {
+                    id: 7,
+                    name: 'Sophia Hayes',
+                    email: 'sophia@example.com',
+                    role: 'Editor',
+                    status: 'Active',
+                    joined: '2024-10-02',
+                },
+                {
+                    id: 8,
+                    name: 'Mason Ingram',
+                    email: 'mason@example.com',
+                    role: 'Viewer',
+                    status: 'Invited',
+                    joined: '2024-11-19',
+                },
+                {
+                    id: 9,
+                    name: 'Isabella Jones',
+                    email: 'isabella@example.com',
+                    role: 'Admin',
+                    status: 'Active',
+                    joined: '2025-01-05',
+                },
+                {
+                    id: 10,
+                    name: 'Lucas Klein',
+                    email: 'lucas@example.com',
+                    role: 'Viewer',
+                    status: 'Suspended',
+                    joined: '2025-02-18',
+                },
+                {
+                    id: 11,
+                    name: 'Mia Lopez',
+                    email: 'mia@example.com',
+                    role: 'Editor',
+                    status: 'Active',
+                    joined: '2025-03-22',
+                },
+                {
+                    id: 12,
+                    name: 'Logan Moore',
+                    email: 'logan@example.com',
+                    role: 'Viewer',
+                    status: 'Active',
+                    joined: '2025-04-09',
+                },
+                {
+                    id: 13,
+                    name: 'Charlotte Nelson',
+                    email: 'charlotte@example.com',
+                    role: 'Admin',
+                    status: 'Active',
+                    joined: '2025-04-27',
+                },
+                {
+                    id: 14,
+                    name: 'Henry Owens',
+                    email: 'henry@example.com',
+                    role: 'Editor',
+                    status: 'Invited',
+                    joined: '2025-05-11',
+                },
+                {
+                    id: 15,
+                    name: 'Amelia Price',
+                    email: 'amelia@example.com',
+                    role: 'Viewer',
+                    status: 'Active',
+                    joined: '2025-05-17',
+                },
+            ];
+
+            const table = new Tabulator('#users-table', {
+                data: data,
+                layout: 'fitColumns',
+                pagination: true,
+                paginationSize: 10,
+                paginationSizeSelector: [10, 25, 50, 100],
+                movableColumns: true,
+                columns: [
+                    { title: '#', field: 'id', width: 60, headerSort: true },
+                    { title: 'Name', field: 'name', headerFilter: 'input' },
+                    { title: 'Email', field: 'email', headerFilter: 'input' },
+                    {
+                        title: 'Role',
+                        field: 'role',
+                        headerFilter: 'list',
+                        headerFilterParams: { values: ['', 'Admin', 'Editor', 'Viewer'] },
+                        width: 120,
+                    },
+                    {
+                        title: 'Status',
+                        field: 'status',
+                        formatter: statusBadge,
+                        headerFilter: 'list',
+                        headerFilterParams: { values: ['', 'Active', 'Invited', 'Suspended'] },
+                        width: 130,
+                        hozAlign: 'center',
+                    },
+                    { title: 'Joined', field: 'joined', sorter: 'date', width: 130 },
+                ],
+            });
+
+            document.getElementById('table-filter').addEventListener('input', (e) => {
+                const value = e.target.value;
+                if (value) {
+                    table.setFilter([
+                        [
+                            { field: 'name', type: 'like', value: value },
+                            { field: 'email', type: 'like', value: value },
+                        ],
+                    ]);
+                } else {
+                    table.clearFilter();
+                }
+            });
+
+            document
+                .getElementById('export-csv')
+                .addEventListener('click', () => table.download('csv', 'users.csv'));
+            document
+                .getElementById('export-json')
+                .addEventListener('click', () => table.download('json', 'users.json'));
+            document
+                .getElementById('print-table')
+                .addEventListener('click', () => table.print(false, true));
+        });
+    </script> --}}
 
     <!-- OPTIONAL SCRIPTS -->
 

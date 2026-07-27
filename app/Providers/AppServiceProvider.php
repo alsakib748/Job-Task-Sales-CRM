@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Models\BranchInventory;
+use App\Services\InventoryService;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -11,7 +13,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->singleton(InventoryService::class, function ($app) {
+            return new InventoryService(new BranchInventory());
+        });
     }
 
     /**

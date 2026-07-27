@@ -44,6 +44,10 @@
     <link rel="stylesheet" href="{{ asset('./css/adminlte.css') }}" />
     <!--end::Required Plugin(AdminLTE)-->
 
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/tabulator-tables@6.4.0/dist/css/tabulator_bootstrap5.min.css"
+        crossorigin="anonymous" />
+
     <!-- apexcharts -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/apexcharts@3.37.1/dist/apexcharts.css"
         integrity="sha256-4MX+61mt9NVvvuPjUWdUdyfZfxSB1/Rf9WtqRHgG5S0=" crossorigin="anonymous" />
