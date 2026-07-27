@@ -1,58 +1,301 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+    <img src="https://laravel.com/img/logomark.svg" alt="Sales CRM Logo" width="100">
 </p>
 
-## About Laravel
+<h1 align="center">Sales CRM</h1>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+<p align="center">
+    A comprehensive Customer Relationship Management (CRM) system built with Laravel 11.
+</p>
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+<p align="center">
+    <img src="https://img.shields.io/badge/Laravel-11.x-orange.svg" alt="Laravel Version">
+    <img src="https://img.shields.io/badge/PHP-8.2+-blue.svg" alt="PHP Version">
+    <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License">
+</p>
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## 📋 Table of Contents
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Installation](#installation)
+- [Project Structure](#project-structure)
+- [Database Schema](#database-schema)
+- [Usage](#usage)
+- [API Routes](#api-routes)
+- [Contributing](#contributing)
+- [License](#license)
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## ✨ Features
 
-## Agentic Development
+### Product Management
+- Create, edit, and delete products
+- Track product inventory across multiple branches
+- Low stock alerts
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### Branch Management
+- Manage multiple business branches
+- Track inventory per branch
+- Branch-specific stock controls
 
+### Employee Management
+- Employee registration with user accounts
+- Track employee performance
+- KPI logging and tracking
+
+### Customer Management
+- Customer registration and profiles
+- Customer assignment to employees
+- Track lost customers (inactive 90+ days)
+- Customer purchase history
+
+### Sales Management
+- Create new sales with multiple products
+- Real-time inventory checking
+- Multiple payment methods (Cash, Card, bKash, Nagad, Rocket)
+- Payment status tracking (Paid, Partial, Pending)
+- Automatic inventory deduction
+- Transaction and invoice generation
+
+### CRM Features
+- Assign customers to employees
+- Track customer assignments
+- Identify and manage lost customers
+- Re-activate lost customers through sales
+
+### KPI & Performance
+- Employee KPI logging
+- Track points for customer revivals
+- Performance monitoring
+
+### Marketing
+- Send promotions to lost customers
+- Promotion history tracking
+- Email marketing campaigns
+
+---
+
+## 🛠 Tech Stack
+
+- **Framework:** Laravel 11.x
+- **PHP:** 8.2+
+- **Database:** MySQL / MariaDB
+- **Frontend:** Bootstrap 5, AdminLTE 4
+- **JavaScript:** jQuery, DataTables, Tabulator
+- **Icons:** Bootstrap Icons
+
+---
+
+## 📦 Installation
+
+### Prerequisites
+- PHP 8.2 or higher
+- Composer
+- Node.js & NPM
+- MySQL/MariaDB
+- Web Server (Apache/Nginx)
+
+### Steps
+
+1. **Clone the repository**
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/your-repo/sales-crm.git
+cd sales-crm
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+2. **Install PHP dependencies**
+```bash
+composer install
+```
 
-## Contributing
+3. **Install Node.js dependencies**
+```bash
+npm install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+4. **Environment setup**
+```bash
+cp .env.example .env
+```
 
-## Code of Conduct
+5. **Configure your database**
+Edit `.env` file and set your database credentials:
+```
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=sales_crm
+DB_USERNAME=root
+DB_PASSWORD=your_password
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+6. **Generate application key**
+```bash
+php artisan key:generate
+```
 
-## Security Vulnerabilities
+7. **Run migrations**
+```bash
+php artisan migrate
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+8. **Seed the database (optional)**
+```bash
+php artisan db:seed
+```
 
-## License
+9. **Build assets**
+```bash
+npm run build
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+10. **Start the development server**
+```bash
+php artisan serve
+```
+
+Visit `http://localhost:8000` in your browser.
+
+---
+
+## 📂 Project Structure
+
+```
+sales-crm/
+├── app/
+│   ├── Console/
+│   ├── Exceptions/
+│   ├── Http/
+│   │   ├── Controllers/      # Application controllers
+│   │   ├── Requests/        # Form request validation
+│   │   └── Middleware/
+│   ├── Models/              # Eloquent models
+│   ├── Providers/
+│   └── Services/           # Business logic services
+├── config/
+├── database/
+│   ├── factories/
+│   ├── migrations/
+│   └── seeders/
+├── public/
+├── resources/
+│   ├── css/
+│   ├── js/
+│   └── views/
+│       └── admin/          # Admin panel views
+├── routes/
+│   └── web.php             # Web routes
+├── storage/
+└── tests/
+```
+
+---
+
+## 🗄 Database Schema
+
+### Core Models
+
+| Model | Description |
+|-------|-------------|
+| `Product` | Products with SKU, price, and status |
+| `Branch` | Business branches/locations |
+| `Employee` | Staff members linked to users |
+| `Customer` | Customer profiles with purchase history |
+| `Sale` | Sales transactions |
+| `SaleItem` | Individual items in a sale |
+| `Transaction` | Payment transactions |
+| `Invoice` | Generated invoices |
+| `BranchInventory` | Stock levels per branch |
+| `CustomerAssignment` | Customer-employee assignments |
+| `KpiLog` | Employee performance logs |
+| `Promotion` | Marketing promotions |
+
+---
+
+## 🚀 Usage
+
+### Dashboard
+Access the main dashboard to view overview statistics and quick actions.
+
+### Managing Products
+1. Go to **Manage Product** → **Add Product**
+2. Fill in product details (name, SKU, price, status)
+3. Save the product
+
+### Managing Inventory
+1. Go to **Manage Inventory** → **Add Inventory**
+2. Select branch and product
+3. Set quantity and minimum stock level
+
+### Creating a Sale
+1. Go to **Manage Sale** → **Add Sale**
+2. Select customer, employee, and branch
+3. Choose products and quantities
+4. System will check stock availability
+5. Complete the sale
+
+### Customer Assignments
+1. Go to **Manage CRM** → **New Assignment**
+2. Select a customer and employee
+3. Save the assignment
+
+### Sending Promotions
+1. Go to **Manage Marketing** → **Send Promotion**
+2. Select lost customers to target
+3. Enter promotion title and message
+4. Send the promotion
+
+---
+
+## 🌐 API Routes
+
+| Method | Route | Description |
+|--------|-------|-------------|
+| GET | `/product` | Product list |
+| GET | `/product/create` | Product create form |
+| POST | `/product` | Store product |
+| GET | `/product/{id}/edit` | Product edit form |
+| PUT | `/product/{id}` | Update product |
+| DELETE | `/product/{id}` | Delete product |
+| GET | `/branch` | Branch list |
+| GET | `/employee` | Employee list |
+| GET | `/customer` | Customer list |
+| GET | `/inventory` | Inventory list |
+| GET | `/sale` | Sale list |
+| GET | `/sale/create` | Sale create form |
+| POST | `/sale` | Store sale |
+| GET | `/sale/{id}` | Sale details |
+| GET | `/crm/assignments` | Customer assignments |
+| POST | `/crm/assignments` | Create assignment |
+| GET | `/crm/lost-customers` | Lost customers list |
+| GET | `/kpi` | KPI logs |
+| GET | `/promotion` | Promotion list |
+| GET | `/promotion/create` | Promotion create form |
+| POST | `/promotion` | Store promotion |
+| GET | `/check-stock` | Check product stock |
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+---
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE).
+
+---
+
+<p align="center">Made with ❤️ by SinodTech</p>

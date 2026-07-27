@@ -12,15 +12,10 @@ class ProductService
     {
     }
 
-    public function getAll(array $filters = []): LengthAwarePaginator|Collection
+    public function getAll(array $filters = []): Collection
     {
-        // return $this->product
-        //     ->when(!empty($filters['status']), fn($q) => $q->where('status', $filters['status']))
-        //     ->when(!empty($filters['search']), fn($q) => $q->where('name', 'like', "%{$filters['search']}%"))
-        //     ->latest()
-        //     ->paginate($filters['per_page'] ?? 15);
-        return $this->product
-            ->get();
+
+        return $this->product->get();
     }
 
     public function findById(int $id): Product
@@ -43,5 +38,19 @@ class ProductService
     public function delete(int $id): bool
     {
         return $this->findById($id)->delete();
+    }
+
+    /**
+     * Find product by SKU.
+     */
+    public function findBySku(string $sku): Product
+    {
+        return $this->product->where('sku', $sku)->firstOrFail();
+    }
+
+    // NEW – for API: paginated list
+    public function paginateProducts(int $perPage = 15): LengthAwarePaginator
+    {
+        return $this->product->latest()->paginate($perPage);
     }
 }
