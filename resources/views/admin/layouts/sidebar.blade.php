@@ -216,66 +216,17 @@
 
                 <li class="nav-item">
                     <a href="#" class="nav-link">
-                        <i class="nav-icon bi bi-pencil-square"></i>
+                        <i class="nav-icon bi bi-graph-up"></i>
                         <p>
-                            Manage Reports
+                            Manage KPI
                             <i class="nav-arrow bi bi-chevron-right"></i>
                         </p>
                     </a>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
-                            <a href="./forms/elements.html" class="nav-link">
+                            <a href="{{ route('kpi.index') }}" class="nav-link">
                                 <i class="nav-icon bi bi-circle"></i>
-                                <p>Add Reports</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="./forms/layout.html" class="nav-link">
-                                <i class="nav-icon bi bi-circle"></i>
-                                <p>Reports List</p>
-                            </a>
-                        </li>
-                    </ul>
-                </li>
-
-                <li class="nav-item">
-                    <a href="./generate/theme.html" class="nav-link">
-                        <i class="nav-icon bi bi-speedometer"></i>
-                        <p>Settings</p>
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a href="#" class="nav-link">
-                        <i class="nav-icon bi bi-pencil-square"></i>
-                        <p>
-                            Forms
-                            <i class="nav-arrow bi bi-chevron-right"></i>
-                        </p>
-                    </a>
-                    <ul class="nav nav-treeview">
-                        <li class="nav-item">
-                            <a href="./forms/elements.html" class="nav-link">
-                                <i class="nav-icon bi bi-circle"></i>
-                                <p>Elements</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="./forms/layout.html" class="nav-link">
-                                <i class="nav-icon bi bi-circle"></i>
-                                <p>Layout</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="./forms/validation.html" class="nav-link">
-                                <i class="nav-icon bi bi-circle"></i>
-                                <p>Validation</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="./forms/wizard.html" class="nav-link">
-                                <i class="nav-icon bi bi-circle"></i>
-                                <p>Wizard</p>
+                                <p>KPI Logs</p>
                             </a>
                         </li>
                     </ul>
@@ -283,190 +234,23 @@
 
                 <li class="nav-item">
                     <a href="#" class="nav-link">
-                        <i class="nav-icon bi bi-table"></i>
+                        <i class="nav-icon bi bi-megaphone"></i>
                         <p>
-                            Tables
+                            Manage Marketing
                             <i class="nav-arrow bi bi-chevron-right"></i>
                         </p>
                     </a>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
-                            <a href="./tables/simple.html" class="nav-link">
+                            <a href="{{ route('promotion.index') }}" class="nav-link">
                                 <i class="nav-icon bi bi-circle"></i>
-                                <p>Simple Tables</p>
+                                <p>Promotions</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="./tables/data.html" class="nav-link">
+                            <a href="{{ route('promotion.create') }}" class="nav-link">
                                 <i class="nav-icon bi bi-circle"></i>
-                                <p>Data Tables</p>
-                            </a>
-                        </li>
-                    </ul>
-                </li>
-
-                <li class="nav-header">PAGES</li>
-                <li class="nav-item">
-                    <a href="#" class="nav-link">
-                        <i class="nav-icon bi bi-file-earmark-text"></i>
-                        <p>
-                            Pages
-                            <i class="nav-arrow bi bi-chevron-right"></i>
-                        </p>
-                    </a>
-                    <ul class="nav nav-treeview">
-                        <li class="nav-item">
-                            <a href="./pages/profile.html" class="nav-link">
-                                <i class="nav-icon bi bi-circle"></i>
-                                <p>Profile</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="./pages/settings.html" class="nav-link">
-                                <i class="nav-icon bi bi-circle"></i>
-                                <p>Settings</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="./pages/invoice.html" class="nav-link">
-                                <i class="nav-icon bi bi-circle"></i>
-                                <p>Invoice</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="./pages/calendar.html" class="nav-link">
-                                <i class="nav-icon bi bi-circle"></i>
-                                <p>Calendar</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="./pages/kanban.html" class="nav-link">
-                                <i class="nav-icon bi bi-circle"></i>
-                                <p>Kanban</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="./pages/chat.html" class="nav-link">
-                                <i class="nav-icon bi bi-circle"></i>
-                                <p>Chat</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="./pages/file-manager.html" class="nav-link">
-                                <i class="nav-icon bi bi-circle"></i>
-                                <p>File Manager</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="./pages/projects.html" class="nav-link">
-                                <i class="nav-icon bi bi-circle"></i>
-                                <p>Projects</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="./pages/pricing.html" class="nav-link">
-                                <i class="nav-icon bi bi-circle"></i>
-                                <p>Pricing</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="./pages/faq.html" class="nav-link">
-                                <i class="nav-icon bi bi-circle"></i>
-                                <p>FAQ</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="#" class="nav-link">
-                                <i class="nav-icon bi bi-circle"></i>
-                                <p>
-                                    Error
-                                    <i class="nav-arrow bi bi-chevron-right"></i>
-                                </p>
-                            </a>
-                            <ul class="nav nav-treeview">
-                                <li class="nav-item">
-                                    <a href="./pages/404.html" class="nav-link">
-                                        <i class="nav-icon bi bi-circle"></i>
-                                        <p>404</p>
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a href="./pages/500.html" class="nav-link">
-                                        <i class="nav-icon bi bi-circle"></i>
-                                        <p>500</p>
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a href="./pages/maintenance.html" class="nav-link">
-                                        <i class="nav-icon bi bi-circle"></i>
-                                        <p>Maintenance</p>
-                                    </a>
-                                </li>
-                            </ul>
-                        </li>
-                    </ul>
-                </li>
-
-                <li class="nav-header">EXAMPLES</li>
-                <li class="nav-item">
-                    <a href="#" class="nav-link">
-                        <i class="nav-icon bi bi-box-arrow-in-right"></i>
-                        <p>
-                            Auth
-                            <i class="nav-arrow bi bi-chevron-right"></i>
-                        </p>
-                    </a>
-                    <ul class="nav nav-treeview">
-                        <li class="nav-item">
-                            <a href="#" class="nav-link">
-                                <i class="nav-icon bi bi-box-arrow-in-right"></i>
-                                <p>
-                                    Version 1
-                                    <i class="nav-arrow bi bi-chevron-right"></i>
-                                </p>
-                            </a>
-                            <ul class="nav nav-treeview">
-                                <li class="nav-item">
-                                    <a href="./examples/login.html" class="nav-link">
-                                        <i class="nav-icon bi bi-circle"></i>
-                                        <p>Login</p>
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a href="./examples/register.html" class="nav-link">
-                                        <i class="nav-icon bi bi-circle"></i>
-                                        <p>Register</p>
-                                    </a>
-                                </li>
-                            </ul>
-                        </li>
-                        <li class="nav-item">
-                            <a href="#" class="nav-link">
-                                <i class="nav-icon bi bi-box-arrow-in-right"></i>
-                                <p>
-                                    Version 2
-                                    <i class="nav-arrow bi bi-chevron-right"></i>
-                                </p>
-                            </a>
-                            <ul class="nav nav-treeview">
-                                <li class="nav-item">
-                                    <a href="./examples/login-v2.html" class="nav-link">
-                                        <i class="nav-icon bi bi-circle"></i>
-                                        <p>Login</p>
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a href="./examples/register-v2.html" class="nav-link">
-                                        <i class="nav-icon bi bi-circle"></i>
-                                        <p>Register</p>
-                                    </a>
-                                </li>
-                            </ul>
-                        </li>
-                        <li class="nav-item">
-                            <a href="./examples/lockscreen.html" class="nav-link">
-                                <i class="nav-icon bi bi-circle"></i>
-                                <p>Lockscreen</p>
+                                <p>Send Promotion</p>
                             </a>
                         </li>
                     </ul>

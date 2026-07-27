@@ -5,8 +5,10 @@ use App\Http\Controllers\CRMController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\InventoryController;
+use App\Http\Controllers\KPIController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PromotionController;
 use App\Http\Controllers\SaleController;
 use Illuminate\Support\Facades\Route;
 
@@ -49,6 +51,10 @@ Route::middleware('auth')->group(function () {
         Route::get('/assignments/create', [CRMController::class, 'createAssignment'])->name('assignments.create');
         Route::post('/assignments', [CRMController::class, 'storeAssignment'])->name('assignments.store');
     });
+
+    Route::get('/kpi', [KPIController::class, 'index'])->name('kpi.index');
+
+    Route::resource('promotion', PromotionController::class)->only(['index', 'create', 'store']);
 
 });
 

@@ -10,9 +10,6 @@ class KPIService
     {
     }
 
-    /**
-     * Log KPI points for an employee related to a sale.
-     */
     public function logSaleKpi(int $employeeId, int $customerId, int $saleId, int $points, string $remarks = null): KpiLog
     {
         return $this->kpiLog->create([
@@ -24,9 +21,6 @@ class KPIService
         ]);
     }
 
-    /**
-     * Get total points for an employee within a date range.
-     */
     public function getEmployeePoints(int $employeeId, ?string $from = null, ?string $to = null): int
     {
         return $this->kpiLog
@@ -36,5 +30,11 @@ class KPIService
             ->sum('points');
     }
 
-    // Additional KPI calculations and reports...
+    /**
+     * Get all KPI logs for listing.
+     */
+    public function getAll()
+    {
+        return $this->kpiLog->with(['employee.user', 'customer', 'sale'])->latest()->get();
+    }
 }
